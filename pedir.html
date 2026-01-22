@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KARAOKE CLAFER - PIDE TU TURNO</title>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+    <style>
+        body { background: #000; color: #fff; font-family: sans-serif; padding: 20px; text-align: center; }
+        input, select { width: 100%; padding: 15px; margin: 10px 0; background: #111; border: 1px solid #ff00ff; color: #fff; border-radius: 5px; }
+        button { width: 100%; padding: 20px; background: #ff00ff; border: none; color: #fff; font-weight: bold; border-radius: 5px; margin-top: 10px; box-shadow: 0 0 15px #ff00ff; }
+    </style>
+</head>
+<body>
+    <h1 style="color:#ff00ff">KARAOKE CLAFER</h1>
+    <select id="m"><option value="">-- ELIGE TU MESA --</option><script>for(let i=1;i<=20;i++)document.write(`<option value="${i}">Mesa ${i}</option>`)</script></select>
+    <input type="text" id="n" placeholder="(Nombre del cliente)">
+    <input type="text" id="c" placeholder="Nombre de la canción">
+    <button onclick="enviar()">ENVIAR CANCIÓN</button>
+
+    <script>
+        const firebaseConfig = { apiKey: "AIzaSyCieYgvzfWRlGgMWiyKqkTDUBGce2SqpSI", authDomain: "karaokeclafer-8fb39.firebaseapp.com", databaseURL: "https://karaokeclafer-8fb39-default-rtdb.firebaseio.com", projectId: "karaokeclafer-8fb39", storageBucket: "karaokeclafer-8fb39.firebasestorage.app", messagingSenderId: "402030104443", appId: "1:402030104443:web:5317424606771e860953a9" };
+        firebase.initializeApp(firebaseConfig);
+        function enviar() {
+            const m=document.getElementById('m').value, n=document.getElementById('n').value, c=document.getElementById('c').value;
+            if(!m || !n || !c) return alert("Completa todos los datos");
+            firebase.database().ref('pedidos').push({ mesa: m, cliente: n, cancion: c }).then(() => {
+                alert("¡Enviado! Atento a la pantalla.");
+                document.getElementById('n').value=""; document.getElementById('c').value="";
+            });
+        }
+    </script>
+</body>
+</html>

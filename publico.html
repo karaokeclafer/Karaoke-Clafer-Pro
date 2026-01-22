@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { margin: 0; background: #000; overflow: hidden; font-family: sans-serif; }
+        video, iframe { width: 100vw; height: 100vh; object-fit: cover; }
+        #letrero { position: absolute; bottom: 50px; left: 50px; background: rgba(0,0,0,0.8); padding: 30px; border-left: 10px solid #ff00ff; color: #fff; box-shadow: 0 0 30px #ff00ff; }
+    </style>
+</head>
+<body>
+    <video id="v" autoplay loop src="assets/videos/inicio.mp4"></video>
+    <div id="letrero">
+        <h1 id="c">BIENVENIDOS</h1>
+        <h2 id="s" style="color: #00ffff;">KARAOKE CLAFER</h2>
+    </div>
+    <script>
+        window.addEventListener("message", (e) => {
+            const d = e.data;
+            if (d.tipo === 'STOP') {
+                document.getElementById('v').src = "assets/videos/inicio.mp4";
+                document.getElementById('c').innerText = "ESPERANDO TURNO";
+                const oldYT = document.getElementById('yt');
+                if(oldYT) oldYT.remove();
+                return;
+            }
+            if (d.tipo === 'LOCAL') {
+                document.getElementById('v').src = `assets/videos/${d.archivo}.mp4`;
+            }
+            if (d.tipo === 'YOUTUBE') {
+                document.getElementById('v').style.display = "none";
+                const ifr = document.createElement('iframe');
+                ifr.id = "yt"; ifr.src = `https://www.youtube.com/embed/${d.idYT}?autoplay=1&controls=0`;
+                document.body.appendChild(ifr);
+            }
+            document.getElementById('c').innerText = d.nom.toUpperCase();
+            document.getElementById('s').innerText = d.track.toUpperCase();
+        });
+    </script>
+</body>
+</html>

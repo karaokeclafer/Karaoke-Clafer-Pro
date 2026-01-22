@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KARAOKE CLAFER PRO - DJ RICHARD</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+</head>
+<body>
+    <header>
+        <div id="reloj-digital">00:00:00</div>
+        <div class="contenedor-logo-central">
+            <img src="assets/img/logo.png" alt="Clafer Music" id="logo-pro">
+        </div>
+        <div class="header-derecho">
+            <button class="btn-pantalla-pro" onclick="toggleFull()">PANTALLA COMPLETA</button>
+        </div>
+    </header>
+
+    <main class="interfaz-estilo-app">
+        <section id="contenedor-mesas"></section>
+
+        <section id="panel-video">
+            <div id="contenedor-pantalla">
+                <div id="aviso-siguiente">SIGUIENTE: <span id="nombre-sig">---</span></div>
+                <video id="v-local" autoplay playsinline>
+                    <source src="assets/videos/inicio.mp4" type="video/mp4">
+                </video>
+                <div id="letrero-neon">
+                    <small id="display-mesa"></small>
+                    <h2 id="display-cliente">BIENVENIDOS</h2>
+                    <p id="display-cancion">SISTEMA CLAFER MUSIC</p>
+                </div>
+                <div class="controles-video-id">
+                    <button onclick="control('play')">▶</button>
+                    <button onclick="control('pause')">II</button>
+                    <button onclick="control('stop')">■ STOP</button>
+                    <button onclick="repetirActual()">↻</button>
+                </div>
+            </div>
+            
+            <div class="zona-botonera">
+                <div class="botonera-inferior">
+                    <button class="btn-accion b-gris" onclick="lanzarLocal('inicio')">INICIO</button>
+                    <button class="btn-accion b-gris" onclick="lanzarLocal('receso')">RECESO</button>
+                    <button class="btn-accion b-rojo" onclick="borronYCuentaNueva()">LIMPIAR</button>
+                </div>
+
+                <div class="seccion-especial">
+                    <span class="etiqueta">TURNOS:</span>
+                    <button class="btn-t" onclick="lanzarClip('turno1')">T1</button>
+                    <button class="btn-t" onclick="lanzarClip('turno2')">T2</button>
+                    <button class="btn-t" onclick="lanzarClip('turno3')">T3</button>
+                    <button class="btn-t" onclick="lanzarClip('proximo')">SIG</button>
+                </div>
+
+                <div class="seccion-especial">
+                    <span class="etiqueta">CALIF:</span>
+                    <button class="btn-c m" onclick="lanzarClip('malo')">M</button>
+                    <button class="btn-c r" onclick="lanzarClip('regular')">R</button>
+                    <button class="btn-c b" onclick="lanzarClip('buena')">B</button>
+                    <button class="btn-c e" onclick="lanzarClip('excelente')">E</button>
+                    <button class="btn-c p" onclick="lanzarClip('perfecta')">P</button>
+                </div>
+            </div>
+
+            <input type="text" id="input-buscador" placeholder="Buscar cantante..." onkeyup="buscarEnLista()">
+        </section>
+
+        <aside id="paneles-derechos">
+            <div class="caja-lista">
+                <div class="titulo-caja">ESPERA</div>
+                <ul id="lista-espera"></ul>
+            </div>
+            <div class="caja-lista">
+                <div class="titulo-caja">HISTORIAL</div>
+                <ul id="lista-historial"></ul>
+            </div>
+            <div id="barra-estado">TURNOS: <span id="contador-v">0</span></div>
+        </aside>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
